@@ -1,0 +1,21 @@
+name: Compilación y pruebas Java
+on:
+  push:
+    branches: [main, "portfolio/**"]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - run: mvn --batch-mode --no-transfer-progress clean verify
+      - run: mvn --batch-mode --no-transfer-progress exec:java -Dexec.args=--catalogo

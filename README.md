@@ -1,124 +1,62 @@
-# LlanquihueTourApp
+# Llanquihue Tour
 
-## 1. Descripción del sistema
+Aplicación Java de escritorio para una agencia turística ficticia de la
+Región de Los Lagos, Chile. Proyecto académico de Desarrollo Orientado a
+Objetos I, Duoc UC, reorganizado para portafolio.
 
-LlanquihueTourApp es una aplicación desarrollada en Java que permite gestionar información relacionada con la agencia ficticia **Llanquihue Tour**, ubicada en la Región de Los Lagos, Chile.
+**Java 21 · Swing/JOptionPane · Maven · JUnit 5**
 
-El proyecto fue evolucionando durante las distintas actividades de la asignatura, incorporando la administración de tours turísticos, servicios turísticos y nuevas entidades de la agencia, como guías turísticos, vehículos y colaboradores externos.
+## Funcionalidades
 
-En esta versión se aplican conceptos de Programación Orientada a Objetos (POO), como interfaces, herencia, polimorfismo, colecciones genéricas, validación mediante `instanceof` e interfaz gráfica desarrollada con `JOptionPane`.
+- Lectura de un catálogo de seis tours ficticios desde un archivo de texto UTF-8
+  empaquetado como recurso, con validación de filas.
+- Búsqueda por tipo o nombre, y filtro de tours por precio.
+- Ejemplos polimórficos de servicios turísticos: ruta gastronómica, paseo
+  lacustre y excursión cultural.
+- Registro en memoria de guías turísticos, vehículos y colaboradores
+  externos mediante formularios Swing, y visualización de sus resúmenes.
+- Las entidades de dos jerarquías de herencia implementan una interfaz común
+  (`Registrable`) y se gestionan en una colección genérica.
 
----
+## Arquitectura
 
-## 2. Funcionalidades principales
+- `model`: clases del dominio, herencia, composición e interfaces.
+- `data`: lectura y búsqueda de tours, listas de servicios y de entidades.
+- `ui`: arranque y menú gráfico.
+- `src/main/resources/tours.txt`: catálogo de demostración.
+- `src/test/java`: pruebas de lectura, filtrado y polimorfismo.
 
-- Lectura de datos desde archivo de texto.
-- Gestión de tours turísticos.
-- Gestión de servicios turísticos.
-- Registro de guías turísticos.
-- Registro de vehículos.
-- Registro de colaboradores externos.
-- Almacenamiento de entidades mediante colecciones dinámicas (`ArrayList`).
-- Visualización de información desde una interfaz gráfica.
-- Implementación de interfaces para definir comportamientos comunes.
-- Aplicación de herencia entre clases.
-- Aplicación de polimorfismo mediante sobrescritura de métodos.
-- Identificación de objetos utilizando el operador `instanceof`.
+## Ejecutar
 
----
+Requisitos: JDK 21 y Maven 3.9+. Para usar el menú Swing se requiere un
+entorno gráfico.
 
-## 3. Estructura del proyecto
+```bash
+git clone https://github.com/BenjaminL1-prog/LlanquihueTourApp-Semana8.git
+cd LlanquihueTourApp-Semana8
+git switch portfolio/foundation
+mvn clean verify
+mvn exec:java
+```
 
-El sistema se encuentra organizado en los siguientes paquetes:
+Para ejecutar solo el catálogo y los servicios por consola:
 
-### model
+```bash
+mvn exec:java -Dexec.args=--catalogo
+```
 
-Contiene las clases principales del dominio del problema:
+Los datos del catálogo y los precios son demostrativos, no ofertas
+turísticas reales. Los identificadores de las personas y vehículos
+precargados son ficticios. Las entidades registradas solo existen en memoria;
+no hay persistencia de registros ni base de datos en esta aplicación.
 
-- Tour
-- Proveedor
-- ServicioTuristico
-- RutaGastronomica
-- PaseoLacustre
-- ExcursionCultural
-- Registrable (interfaz)
-- Persona (superclase)
-- RecursoAgencia (superclase)
-- GuiaTuristico
-- ColaboradorExterno
-- Vehiculo
+## Historial académico
 
-### data
+Esta es la versión correspondiente a la semana 8 (5.0), que amplía los
+ejercicios previos. El ZIP original se conserva en la rama principal y
+el historial mientras se revisa la propuesta. Las otras entregas son
+versiones históricas y no deben confundirse con proyectos distintos.
 
-Contiene la lógica de acceso y gestión de datos:
+## Autor
 
-- GestorDatos
-- GestorServicios
-- GestorEntidades
-
-### ui
-
-Contiene las clases relacionadas con la interfaz del sistema:
-
-- Main
-- InterfazAgencia
-
----
-
-## 4. Relación entre clases
-
-El proyecto incorpora distintos conceptos de Programación Orientada a Objetos.
-
-La clase **Tour** mantiene una relación de composición con la clase **Proveedor**, ya que cada tour posee internamente un proveedor asociado.
-
-Además, existe una jerarquía de herencia donde **ServicioTuristico** actúa como superclase de **RutaGastronomica**, **PaseoLacustre** y **ExcursionCultural**, permitiendo aplicar polimorfismo mediante la sobrescritura del método `mostrarInformacion()`.
-
-Para esta versión del proyecto se incorporó una nueva jerarquía de clases. **Persona** funciona como superclase de **GuiaTuristico** y **ColaboradorExterno**, mientras que **RecursoAgencia** actúa como superclase de **Vehiculo**.
-
-Asimismo, las entidades **GuiaTuristico**, **ColaboradorExterno** y **Vehiculo** implementan la interfaz **Registrable**, permitiendo almacenarlas dentro de una colección genérica (`ArrayList<Registrable>`).
-
-Durante el recorrido de la colección se utiliza el operador `instanceof` para identificar el tipo específico de cada objeto y ejecutar la lógica correspondiente.
-
----
-
-## 5. Ejecución del sistema
-
-Para ejecutar el proyecto:
-
-1. Abrir el proyecto en IntelliJ IDEA o Visual Studio Code con soporte para Java.
-2. Verificar que el archivo de datos se encuentre en la ruta `resources/tours.txt`.
-3. Ejecutar la clase **Main** ubicada en el paquete **ui**.
-4. Utilizar el menú de la interfaz gráfica desarrollado con `JOptionPane`.
-5. Registrar guías turísticos, vehículos o colaboradores externos.
-6. Visualizar el resumen de las entidades registradas.
-
----
-
-## 6. Tecnologías utilizadas
-
-- Lenguaje de programación: Java
-- Paradigma: Programación Orientada a Objetos (POO)
-- Manejo de archivos: BufferedReader / FileReader
-- Interfaz gráfica: JOptionPane (Swing)
-- Estructuras de datos: ArrayList y List
-
-### Conceptos aplicados
-
-- Composición
-- Interfaces
-- Herencia
-- Polimorfismo
-- instanceof
-- Colecciones genéricas
-
-Entorno de desarrollo:
-
-- IntelliJ IDEA
-
----
-
-## 7. Autor
-
-**Benjamín Lizama Osorio**
-
-Proyecto académico desarrollado como parte del curso **Desarrollo Orientado a Objetos I**.
+Benjamín Lizama — estudiante de Analista Programador, Duoc UC (Chile).
