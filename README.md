@@ -34,7 +34,6 @@ entorno gráfico.
 ```bash
 git clone https://github.com/BenjaminL1-prog/LlanquihueTourApp-Semana8.git
 cd LlanquihueTourApp-Semana8
-git switch portfolio/foundation
 mvn clean verify
 mvn exec:java
 ```
@@ -50,11 +49,14 @@ turísticas reales. Los identificadores de las personas y vehículos
 precargados son ficticios. Las entidades registradas solo existen en memoria;
 no hay persistencia de registros ni base de datos en esta aplicación.
 
+La CI verifica la apertura del menú y la visualización de las entidades en una
+pantalla virtual (Xvfb), con capturas disponibles en el archivo de la ejecución.
+No sustituye una prueba completa de interacción en un equipo real.
+
 ## Historial académico
 
 Esta es la versión correspondiente a la semana 8 (5.0), que amplía los
-ejercicios previos. El ZIP original se conserva en la rama principal y
-el historial mientras se revisa la propuesta. Las otras entregas son
+ejercicios previos. El ZIP original se conserva en el historial de Git. Las otras entregas son
 versiones históricas y no deben confundirse con proyectos distintos.
 
 ## Autor
