@@ -1,0 +1,30 @@
+name: Compilación y pruebas Java
+on:
+  push:
+    branches: [main, "portfolio/**"]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Pruebas unitarias y de interfaz
+        run: |
+          if ! command -v xvfb-run >/dev/null; then sudo apt-get update && sudo apt-get install -y xvfb xauth; fi
+          TOUR_GUI_TEST=true xvfb-run -a -s "-screen 0 1600x1000x24" mvn --batch-mode --no-transfer-progress clean verify
+      - run: mvn --batch-mode --no-transfer-progress exec:java -Dexec.args=--catalogo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capturas-swing
+          path: target/gui-capturas/*.png
+          if-no-files-found: error
+          retention-days: 14
